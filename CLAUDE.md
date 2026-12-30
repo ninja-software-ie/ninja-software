@@ -27,6 +27,21 @@ img/_src/            full-res originals — GIT-IGNORED, never commit
 `Staticfile` (contents: `/`) is a leftover from another host; GitHub Pages
 ignores it.
 
+### Search engine files: never delete, rename, move or edit
+
+These two files in the repo root look like junk and nothing links to them, but
+both are in use and must stay live at their exact root URLs:
+
+| File | Purpose | If it goes missing |
+|---|---|---|
+| `google204eec3e98282c99.html` | Google Search Console ownership verification | Google rechecks it periodically; the site loses verification |
+| `b60f7f309f584cbfa4b449616a29be5a.txt` | Bing / IndexNow key (UTF-8; contents must equal the filename without `.txt`) | IndexNow URL submissions using this key are rejected |
+
+- **Exclude the Google file from any `*.html` bulk edit.** It is one line of
+  plain text, not a page: no `<head>`, nav, footer, analytics or formatting.
+- Do not add either file to `sitemap.xml`, and do not block them in
+  `robots.txt`.
+
 ## Local development
 
 There is no dev server script. Serve the repo root over HTTP:
