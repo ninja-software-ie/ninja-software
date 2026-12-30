@@ -61,7 +61,7 @@
         "url": "https://ninjasoftware.ie/"
       },
       "datePublished": "2026-04-19",
-      "dateModified": "2026-09-20",
+      "dateModified": "2026-11-18",
       "url": "https://ninjasoftware.ie/case-study-graph-rag.html",
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -190,18 +190,18 @@
                         complex causal questions. The pipeline begins with <strong>Azure Document Intelligence</strong>:
                         this service extracts text, tables and layout from PDFs, enabling us to index content and
                         metadata. Document Intelligence is designed to analyze images and PDFs and detect content,
-                        layout and semantic elements【887842370382046†L360-L377】; it also automates data extraction from
+                        layout and semantic elements; it also automates data extraction from
                         complex business documents such as forms and
-                        invoices【311226031213347†L18-L19】【311226031213347†L146-L147】.
+                        invoices.
                     </p>
                     <p>
                         Once the content is extracted, we organize it as a <em>knowledge graph</em>. Unlike naive RAG
                         that stores independent text chunks, <strong>GraphRAG</strong> extracts entities and
                         relationships, builds nodes and edges, and performs graph‑aware retrieval. This allows the
                         system to follow multi‑hop paths and retrieve context that explains how facts
-                        relate【761941700469273†L116-L132】.
+                        relate.
                         By traversing connections between entities, GraphRAG excels at complex queries and reduces
-                        hallucinations【761941700469273†L151-L162】.
+                        hallucinations.
                     </p>
                 </div>
 
@@ -217,14 +217,12 @@
                             lexical BM25, semantic vector search and curated “community insights” — using
                             <em>weighted reciprocal rank fusion</em>. The algorithm scores each document based on its
                             rank in each list and adds the weighted contributions, rewarding documents that appear
-                            near the top across multiple lists【379698102144572†L249-L267】【983907171868975†L51-L77】. We
-                            adjust
-                            per‑retriever weights to emphasise semantic or keyword signals depending on the question
-                            type【983907171868975†L74-L87】.
+                            near the top across multiple lists. We adjust per‑retriever weights to emphasise semantic 
+                            or keyword signals depending on the question type.
                         </li>
                         <li><strong>Semantic reranking:</strong> after fusion, a cross‑encoder reranker scores each
                             candidate by jointly encoding the query and document. Cross‑encoders provide a deep
-                            relevance score and reorder the results【110680732246318†L642-L657】, dramatically improving
+                            relevance score and reorder the results, dramatically improving
                             precision for complex questions.</li>
                         <li><strong>Two‑stage retrieval pipeline:</strong> our system first gathers a broad candidate
                             pool via hybrid retrieval and weighted RRF, then applies the semantic reranker for
@@ -245,8 +243,8 @@
                         2 = highly relevant). To evaluate ranking, we used <strong>nDCG@10</strong> — Normalized
                         Discounted Cumulative Gain. NDCG sums the relevance of retrieved items while applying a
                         logarithmic penalty for lower ranks, ensuring that highly relevant results at the top count
-                        more【785398683972972†L161-L173】. It normalizes DCG by the ideal DCG, yielding values from 0 to
-                        1, where 1 indicates a perfect ranking【785398683972972†L193-L195】.
+                        more. It normalizes DCG by the ideal DCG, yielding values from 0 to 1, where 1 indicates 
+                        a perfect ranking.
                     </p>
                     <p>
                         The table below summarises the improvement across four configurations: baseline RAG,
@@ -427,9 +425,7 @@
                         Copyright @ 2026 <a href="#">Ninja Software</a> All Rights Reserved
                     </p>
                     <ul>
-                        <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
-                        <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
-                        <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                        <li><a href="https://www.linkedin.com/company/ninja-software-ie/" target="_blank" rel="noopener" aria-label="Ninja Software on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
                     </ul>
                 </div> <!-- .copy_right-inner -->
             </div> <!-- .container -->

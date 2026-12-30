@@ -155,7 +155,7 @@ and if you add a CTA to a page, add the loader too.
 
 ## After changing pages
 
-`sitemap.xml` `lastmod` values are **currently stale** (`2026-09-20`, while
+`sitemap.xml` `lastmod` values are **currently stale** (`2026-11-18`, while
 pages have changed repeatedly since). Update them when publishing content
 changes — and prefer a relative statement here, since a hard-coded date in
 this file goes stale too.
