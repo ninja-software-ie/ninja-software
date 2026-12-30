@@ -530,7 +530,7 @@
                                 <li>
                                     <h2>Phone</h2>
                                     <a href="tel:+353 87 7745629">+353 87 7745629</a>
-                                    <a href="tel:+or 087 7745629">or 087 7745629</a>
+                                    <a href="tel:+353877745629">or 087 7745629</a>
                                 </li>
                             </ul>
                             <ul>
@@ -563,16 +563,23 @@
                     <div class="col-md-6 col-lg-6">
                         <div class="contact-form-right-box">
                             <h2>Get in Touch</h2>
-                            <form action="#">
+                            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                                <!-- Web3Forms access key: public by design; it only maps to the inbox. -->
+                                <input type="hidden" name="access_key" value="92ce57d8-6e77-4247-853c-f2ce84b14906">
+                                <input type="hidden" name="subject" value="New enquiry from ninjasoftware.ie">
+                                <input type="hidden" name="from_name" value="Ninja Software website">
+                                <!-- Honeypot: hidden from people, ticked by bots -->
+                                <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
                                 <label for="full_name">Name</label>
-                                <input type="text" id="full_name">
+                                <input type="text" id="full_name" name="name" autocomplete="name" required>
                                 <label for="email">Email</label>
-                                <input type="email" id="email">
-                                <label for="number">Phone Number</label>
-                                <input type="text" id="number">
+                                <input type="email" id="email" name="email" autocomplete="email" required>
+                                <label for="number">Phone Number (optional)</label>
+                                <input type="tel" id="number" name="phone" autocomplete="tel">
                                 <label for="massages">Comment</label>
-                                <textarea name="massages" rows="5" id="massages"></textarea>
+                                <textarea name="message" rows="5" id="massages" required></textarea>
                                 <button type="submit"><i class="fa-solid fa-paper-plane"></i>Send Message</button>
+                                <p id="contact-form-status" role="status" aria-live="polite" style="margin:15px 0 0"></p>
                             </form>
                         </div> <!-- .contact-form-right-box -->
                     </div> <!-- .col-md-6 -->
@@ -703,6 +710,40 @@
         <span class="pluse"></span>
         <span class="pluse2"></span>
     </a>
+    <!-- Contact form: submit in the background so visitors stay on the page.
+         Without JavaScript the form still posts directly to Web3Forms. -->
+    <script>
+        (function () {
+            var form = document.getElementById('contact-form');
+            if (!form) return;
+            var status = document.getElementById('contact-form-status');
+            var button = form.querySelector('button[type="submit"]');
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                button.disabled = true;
+                status.style.color = '#282828';
+                status.textContent = 'Sending…';
+                fetch(form.action, {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json' },
+                    body: new FormData(form)
+                }).then(function (res) {
+                    return res.json().then(function (data) {
+                        if (!res.ok || !data.success) throw new Error(data.message || 'Send failed');
+                    });
+                }).then(function () {
+                    form.reset();
+                    status.style.color = '#1B6E2E';
+                    status.textContent = 'Thank you. Your message has been sent and we will be in touch soon.';
+                }).catch(function () {
+                    status.style.color = '#A51C10';
+                    status.textContent = 'Sorry, your message could not be sent. Please try again, or call or email us instead.';
+                }).then(function () {
+                    button.disabled = false;
+                });
+            });
+        })();
+    </script>
 </body>
 
 </html>
